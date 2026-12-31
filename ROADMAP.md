@@ -28,4 +28,4 @@
 - Improve reproducibility with a documented local environment and player interface, subject to distribution rights.
 - Test where a student can outperform S49 using matched outcomes. Disagreeing with the teacher alone is weak evidence.
 
-These are research questions, without a release schedule or promised win rate. [Suggest an experiment](https://github.com/OceanRama/jev-spire-a10/issues/new/choose) or [help reproduce a result](CONTRIBUTING.md).
+These are research questions, without a release schedule or promised win rate. [Suggest an experiment](https://github.com/OceanRama/SlayTheSpire2-JEV/issues/new/choose) or [help reproduce a result](CONTRIBUTING.md).
