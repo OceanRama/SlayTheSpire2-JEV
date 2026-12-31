@@ -1,27 +1,75 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>JEV 9B · A10 · 第三幕双 Boss</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#080f1b;color:#f1f6ff;font:16px/1.5 system-ui,sans-serif}
-main{width:min(1280px,94%);margin:clamp(12px,5vh,52px) auto}
-header,footer{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px}
-h1{font-size:clamp(17px,2.4vw,26px);margin:0 auto 0 0}
+<title>杀戮尖塔 2 — JEV｜本地 Qwen3.5-9B 通关 A10 双 Boss 回放</title>
+<meta name="description" content="在单张 RTX 4090 上后训练的 Qwen3.5-9B 首次打通《杀戮尖塔 2》进阶 10。观看第三幕双 Boss 回放，对照 JEV 动作概率、SpireNet S49 建议和开发种子 D33 的 780 步记录。">
+<link rel="canonical" href="https://oceanrama.github.io/SlayTheSpire2-JEV/zh.html">
+<link rel="alternate" hreflang="en" href="https://oceanrama.github.io/SlayTheSpire2-JEV/">
+<link rel="alternate" hreflang="zh-CN" href="https://oceanrama.github.io/SlayTheSpire2-JEV/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://oceanrama.github.io/SlayTheSpire2-JEV/">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="杀戮尖塔 2 — JEV｜本地 Qwen3.5-9B 通关 A10 双 Boss 回放">
+<meta property="og:description" content="在单张 RTX 4090 上后训练的 Qwen3.5-9B 首次打通《杀戮尖塔 2》进阶 10。观看第三幕双 Boss 回放，对照 JEV 动作概率、SpireNet S49 建议和开发种子 D33 的 780 步记录。">
+<meta property="og:url" content="https://oceanrama.github.io/SlayTheSpire2-JEV/zh.html">
+<meta property="og:image" content="https://oceanrama.github.io/SlayTheSpire2-JEV/D33-zh.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="544">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "杀戮尖塔 2 — JEV｜本地 Qwen3.5-9B 通关 A10 双 Boss 回放",
+  "description": "在单张 RTX 4090 上后训练的 Qwen3.5-9B 首次打通《杀戮尖塔 2》进阶 10。观看第三幕双 Boss 回放，对照 JEV 动作概率、SpireNet S49 建议和开发种子 D33 的 780 步记录。",
+  "url": "https://oceanrama.github.io/SlayTheSpire2-JEV/zh.html",
+  "inLanguage": "zh-CN",
+  "contentUrl": "https://oceanrama.github.io/SlayTheSpire2-JEV/JEV-60s-zh.mp4",
+  "duration": "PT1M",
+  "uploadDate": "2026-12-31T04:46:03Z",
+  "thumbnailUrl": "https://oceanrama.github.io/SlayTheSpire2-JEV/D33-zh.jpg",
+  "creator": {
+    "@type": "Person",
+    "name": "OceanRama",
+    "url": "https://github.com/OceanRama"
+  },
+  "about": {
+    "@type": "SoftwareSourceCode",
+    "name": "Slay the Spire 2 — JEV",
+    "codeRepository": "https://github.com/OceanRama/SlayTheSpire2-JEV",
+    "programmingLanguage": "Python",
+    "license": "https://github.com/OceanRama/SlayTheSpire2-JEV/blob/main/LICENSE"
+  }
+}</script>
+<style>*{box-sizing:border-box}
+body{margin:0;background:#080f1b;color:#f1f6ff;font:16px/1.6 system-ui,sans-serif}
+main{width:min(1280px,94%);margin:clamp(12px,4vh,44px) auto}
+header,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+h1{font-size:clamp(18px,2.3vw,28px);margin:0 auto 0 0}
 strong,a{color:#58f3ce}
 a{text-underline-offset:4px}
-video{width:100%;aspect-ratio:40/17;display:block;background:#0b1220;border-radius:10px;margin:18px auto}
-p,footer{color:#b6c6dc}
-footer{font-size:14px;border-top:1px solid #29384d;padding-top:14px}
-footer a{color:#a6cfff}
-@media(max-height:500px) and (orientation:landscape){main{margin:0 auto}video{max-height:100svh;margin:0 auto;object-fit:contain}header{position:absolute;top:100svh}p{margin-top:64px}}
-</style>
-<main>
-<header><h1>JEV <strong>9B</strong> &nbsp; / &nbsp; A10 · 第三幕双 Boss</h1><a href="./">English</a><a href="https://github.com/OceanRama/jev-spire-a10/blob/main/README.zh-CN.md">GitHub ↗</a></header>
-<video src="JEV-60s-zh.mp4" aria-label="第三幕双 Boss" controls autoplay muted playsinline preload="auto"><a href="JEV-60s-zh.mp4">MP4</a></video>
-<p>绿色标出 JEV 实际执行的动作。百分比表示模型分配给各动作类的概率，S49 只记录独立建议。画面下方显示做决定时的状态。</p>
-<footer>D33 · 客户端剪辑 · 保留 96 次决策中的 32 次 <a href="https://github.com/OceanRama/jev-spire-a10/blob/main/HARNESS.zh-CN.md">核对决策</a> <a href="JEV-60s-zh.mp4" download>下载 MP4</a> <a href="https://store.steampowered.com/app/2868840/Slay_the_Spire_2/">Slay the Spire 2 · Mega Crit</a></footer>
-</main>
-</html>
+video{width:100%;aspect-ratio:40/17;display:block;background:#0b1220;border-radius:10px;margin:16px auto}
+p{color:#c6d4e6;margin:10px 0} .caption,footer{font-size:14px;color:#aabdd4}
+footer,section{border-top:1px solid #29384d;padding-top:18px;margin-top:24px}
+h2{font-size:20px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:right;padding:6px;border-bottom:1px solid #243045}
+td:first-child,th:first-child{text-align:left}
+th{color:#98badc;font-weight:500}
+nav a,footer a{color:#a6cfff}
+@media(max-width:820px){.grid{display:block}header{gap:6px 12px}main{width:92%}table{font-size:14px}td,th{padding:5px 2px}}
+@media(max-height:500px) and (orientation:landscape){video{max-height:96svh;object-fit:contain}}</style>
+</head><body><main>
+<header><h1>杀戮尖塔 2 — <strong>JEV</strong> · A10 双 Boss</h1><a href="./" lang="en">English</a><a href="https://github.com/OceanRama/SlayTheSpire2-JEV/blob/main/README.zh-CN.md">GitHub ↗</a></header>
+<p>OceanRama 在单张 RTX 4090 上对本地大语言模型 Qwen3.5-9B 进行后训练。模型操控铁甲战士，在已知开发种子 D33 上执行 780 个动作、击败 4 个 Boss，首次打通进阶 10（A10）。</p>
+<video src="JEV-60s-zh.mp4" poster="D33-zh.jpg" aria-label="杀戮尖塔 2 — JEV｜本地 Qwen3.5-9B 通关 A10 双 Boss 回放" controls autoplay muted playsinline preload="auto"><a href="JEV-60s-zh.mp4">MP4</a></video>
+<p class="caption">一分钟剪辑展示第三幕两场 Boss 战共 96 次决策中的 32 次。绿色标出 JEV 实际执行的动作，百分比表示各合法动作类的概率。SpireNet S49 仅记录独立建议，全局未接管。 <a href="JEV-60s-zh.mp4" download>下载视频</a></p>
+<div class="grid">
+<section id="training"><h2>从 2B 配方实验到本地 9B 智能体</h2><p>我们用 Qwen3.5-2B 在同一组 20 个种子上进行七轮配方实验。9B 独立初始化适配器，沿用相同顺序的 24,000 条基础数据，再引入 9B 自己的对局进行两轮纠偏。</p><nav><a href="https://github.com/OceanRama/SlayTheSpire2-JEV/blob/main/SCALING.md">2B 实验</a> &nbsp;·&nbsp; <a href="https://github.com/OceanRama/SlayTheSpire2-JEV/blob/main/METHOD.md">训练方法</a> &nbsp;·&nbsp; <a href="https://github.com/YuuLuo/spirenet">SpireNet</a></nav></section>
+<section id="results"><h2>9B 首通版本的开发集表现</h2><table><thead><tr><th scope="col">开发集</th><th scope="col">通关</th><th scope="col">死亡</th><th scope="col">未决</th></tr></thead><tbody><tr><td>Dev20</td><td>0</td><td>16</td><td>4</td></tr><tr><td>D21–50</td><td>1</td><td>27</td><td>2</td></tr></tbody></table><p>基线在 D33 触发房间限步，胜负未决。开发集上的一次通关不足以证明胜率提升，陌生种子上的表现仍待验证。</p><nav><a href="https://github.com/OceanRama/SlayTheSpire2-JEV/blob/main/evaluation/pairs.csv#L14">D33 配对记录</a> &nbsp;·&nbsp; <a href="https://github.com/OceanRama/SlayTheSpire2-JEV/blob/main/BENCHMARKS.md">完整评测</a></nav></section>
+<section id="replay"><h2>最后两步选了什么？</h2><p>第 774 步，S49 建议打出重锤+，JEV 选择欺凌，造成 33 点伤害。第 775 步，重锤+ 以 27.40% 略高于大奖+ 的 26.36%，完成最后一击。原局运行于 v0.114.0 无界面引擎，两场战斗分别在 v0.115.0 客户端回放。</p><nav><a href="https://github.com/OceanRama/SlayTheSpire2-JEV/blob/main/evaluation/decisions.jsonl#L775-L776">第 774–775 步</a> &nbsp;·&nbsp; <a href="https://github.com/OceanRama/SlayTheSpire2-JEV/blob/main/demo/bosses.json">96 个决策时刻</a> &nbsp;·&nbsp; <a href="https://github.com/OceanRama/SlayTheSpire2-JEV/blob/main/evaluation/run.json">终局记录</a></nav></section>
+<section id="verify"><h2>哪些结果可以自行核验？</h2><p>公开的 Python 程序使用归档分数重算动作选择。仓库提供压缩特征和训练代码。由于未分发权重、原始输入序列和游戏运行环境，读者无法仅凭仓库重新计算模型分数或运行整局游戏。</p><nav><a href="https://github.com/OceanRama/SlayTheSpire2-JEV/blob/main/HARNESS.zh-CN.md">核对 780 步</a> &nbsp;·&nbsp; <a href="https://github.com/OceanRama/SlayTheSpire2-JEV/blob/main/DATASET_CARD.md">数据说明</a> &nbsp;·&nbsp; <a href="https://github.com/OceanRama/SlayTheSpire2-JEV/blob/main/MODEL_CARD.md">模型说明</a></nav></section>
+</div>
+<footer><span>OceanRama · D33</span><a href="https://github.com/OceanRama/SlayTheSpire2-JEV/blob/main/LICENSE">非商业许可</a><a href="https://github.com/OceanRama/SlayTheSpire2-JEV/blob/main/CREDITS.md">上游致谢</a><a href="https://store.steampowered.com/app/2868840/Slay_the_Spire_2/">Slay the Spire 2 · Mega Crit</a></footer>
+</main></body></html>
