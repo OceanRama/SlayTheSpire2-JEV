@@ -1,0 +1,7 @@
+# Keep replay hashes byte-for-byte stable with core.autocrlf=true.
+*.jsonl text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.gz binary
+*.mp4 binary
+*.gif binary
