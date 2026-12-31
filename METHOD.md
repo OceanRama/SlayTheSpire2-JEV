@@ -2,6 +2,8 @@
 
 [中文训练说明](README.zh-CN.md) · [Evidence](evaluation/run.json) · [Attribution](CREDITS.md)
 
+The [seven local 2B experiments](SCALING.md) informed the foundation mix and the decision to add corrections in later phases. The 9B student started its own adapter from zero prior task updates and reused the frozen v4b index.
+
 ## 1. Collect decisions with SpireNet
 
 We did not train a reinforcement learning expert from scratch. [YuuLuo's SpireNet](https://github.com/YuuLuo/spirenet) supplied the headless host around the installed game, the public observation and legal-action interface, and the pretrained S49 Ironclad teacher. The game determines the outcomes. We used the solo Ironclad A10 configuration, reset flags 15131, game v0.114.0. For each training trajectory we reset the game and policy histories. For each decision we retained the legal menu, the current public state and history, S49's distribution, and the actual action sent to the engine.

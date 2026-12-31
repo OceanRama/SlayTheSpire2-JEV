@@ -91,7 +91,7 @@ def verify():
     check(int(pairs[12]["pilot_actions"]) == len(trace)
           and int(pairs[12]["pilot_boss_kills"]) == run["bosses"]
           and int(pairs[12]["pilot_floor"]) == run["floor"], "D33 panel identity")
-    print("OK: 24,920 unique training frames, 6 benchmark rows, 780 actions, 96 boss decisions, 60 s")
+    print("OK: 24,920 unique training frames, 7 x 2B and 6 x 9B benchmark rows, 780 actions, 96 boss decisions, 60 s")
 
 
 if __name__ == "__main__":

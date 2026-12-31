@@ -1,5 +1,9 @@
 # Changelog
 
+## After v0.1.0
+
+- Documented the [seven earlier 2B experiments](SCALING.md), 140 per-game records and the shared 24k training-index digest. These are historical results. The first-clear release and its results remain unchanged.
+
 ## [v0.1.0](https://github.com/OceanRama/jev-spire-a10/releases/tag/v0.1.0) · 2026-12-30 · First A10 Double Boss Clear
 
 Our first recorded full A10 Ironclad clear with a locally post-trained Qwen3.5-9B. Based on the [original research snapshot](https://github.com/OceanRama/jev-spire-a10/commit/e874e17eae1d6cb7a9ddfeac9694fef383cc9d3a).

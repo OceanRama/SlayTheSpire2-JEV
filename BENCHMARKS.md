@@ -1,6 +1,6 @@
 # From one clear to repeatable wins
 
-[Dev20 records](evaluation/dev20.csv) · [D21–50 records](evaluation/pairs.csv) · [D33 terminal summary](evaluation/run.json) · [Training recipe](METHOD.md)
+[2B recipe search](SCALING.md) · [9B Dev20 records](evaluation/dev20.csv) · [D21–50 records](evaluation/pairs.csv) · [D33 terminal summary](evaluation/run.json) · [Training recipe](METHOD.md)
 
 **v0.1.0 · First clear.** The pilot reached and defeated both Act III bosses on D33. It cleared Act I one more time on Dev20 and one fewer time on D21–50 than v9d. The stronger single run and the mixed early-game results both matter.
 

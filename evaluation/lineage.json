@@ -1,0 +1,48 @@
+{
+  "foundation_receipts": [
+    {
+      "stage": "2B-v4b",
+      "model": "Qwen/Qwen3.5-2B",
+      "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "lora_rank": 8,
+      "seen": 24000,
+      "original_index_sha256": "508a4823656ee442ad4fd46c90df4829c71e59100c4959ee3e3f47f4b88c080f",
+      "checkpoint_manifest_sha256": "feaaa6f89c385ea75e10ecc9a80cbb1157ba9e3f82eb0c606d201a3136d92f20",
+      "runtime_sha256": "3699b3031cd1006bc3e66785372e9f38e8c3289d13e3c2fd6ad1bded32f1170e",
+      "report_sha256": "6cd2a8f430a533c3be9b486f2fadce2a9a11aa4e0ee83e32a34c048a143b0488"
+    },
+    {
+      "stage": "9B-early",
+      "model": "Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "lora_rank": 8,
+      "seen": 7600,
+      "original_index_sha256": "508a4823656ee442ad4fd46c90df4829c71e59100c4959ee3e3f47f4b88c080f",
+      "checkpoint_manifest_sha256": "c08b751a2fd62548c07f13702f89a95cd404ddb1baa8e3e78f8f9696b9100cbf",
+      "runtime_sha256": "8fbc1347484db6f56d0ac6f0d18421dbc423ba3badad05a773c2814b3c7a7b35",
+      "report_sha256": "711ff2877e30666dd71f71501d81bc1efb2748047ceb0e804fce9aa6369e5c8e",
+      "start_seen": 0,
+      "resumed_from": null
+    },
+    {
+      "stage": "9B-foundation",
+      "model": "Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "lora_rank": 8,
+      "seen": 24000,
+      "original_index_sha256": "508a4823656ee442ad4fd46c90df4829c71e59100c4959ee3e3f47f4b88c080f",
+      "checkpoint_manifest_sha256": "897f7ac14d109502c18b7f94d27318565c883115a13ad560b8c3c5056382935c",
+      "runtime_sha256": "677b111e0f65ec531a12a8dd27d32d4dca206e057f22f52085c45b6679ddad15",
+      "report_sha256": "4784351d0eb27c69d6f304b43f42e84eb8155dcccec3cc06eec2336d9b2e9d49"
+    }
+  ],
+  "dev20_2b_checkpoint_manifest_sha256": {
+    "pack2_e1": "ec0bc27c73202d12e157a038392e10bb2288ed263c99d327cd77a7652307a7cd",
+    "pack2_e2": "5cffbd9568af56c192f289df233fa38ae726f9e92eec14f416735ee6e28273a8",
+    "v4b": "feaaa6f89c385ea75e10ecc9a80cbb1157ba9e3f82eb0c606d201a3136d92f20",
+    "v5": "b07bd739976dc81c0e92484c1a0a5015c2c0947d515aab87b64ff7ec4e9bb658",
+    "v6": "ab25997fb420085d8176bb21c792071af0acf59ff797229c9ba6497496b5d470",
+    "v7": "04a11991398a802ae7f2a0487a81289c6c66496bdabb934c304865d30e31973e",
+    "v8": "3a817a1102c4aa74c54a7535ee93a7a741dc0f6d037855ce520d93e069a38f49"
+  }
+}

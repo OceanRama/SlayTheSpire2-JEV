@@ -4,11 +4,13 @@
 
 **Can a locally trained 9B player consistently beat Slay the Spire 2 on Ascension 10?**
 
-We got our first full clear. Playing Ironclad, a Qwen3.5-9B model post-trained on a single RTX 4090 made 780 decisions and defeated four bosses, including both Act III fights. That was the moment I decided to share the project. Now I want to see how often it can do it again.
+I started locally with **Qwen3.5-2B** and a fresh task adapter. Seven experiments on the same 20 seeds helped me choose a training recipe. None of those 140 attempts cleared the game.
+
+I took the **same 24,000-decision foundation** to Qwen3.5-9B on one RTX 4090. I initialized a fresh 9B adapter and collected new corrections from its own play. Then came D33. Playing Ironclad, the student made 780 decisions and defeated all four bosses. That was the moment I decided to share the project.
 
 **This clear would not have happened without [YuuLuo's SpireNet](https://github.com/YuuLuo/spirenet).** SpireNet provided the headless host, legal-action interface and the trained S49 expert we learned from. Thank you, YuuLuo and contributors.
 
-[中文介绍](README.zh-CN.md) · [60-second replay](https://raw.githubusercontent.com/OceanRama/jev-spire-a10/main/demo/D33-60s.mp4) · [Method](METHOD.md) · [Training data](DATASET_CARD.md) · [Benchmarks](BENCHMARKS.md) · [Roadmap](ROADMAP.md)
+[中文介绍](README.zh-CN.md) · [60-second replay](https://raw.githubusercontent.com/OceanRama/jev-spire-a10/main/demo/D33-60s.mp4) · [From 2B to 9B](SCALING.md) · [Method](METHOD.md) · [Training data](DATASET_CARD.md) · [Benchmarks](BENCHMARKS.md) · [Roadmap](ROADMAP.md)
 
 [![15 HP left. Bludgeon+ finishes the second Act III boss. Click for the one-minute clip.](demo/finish.gif)](https://raw.githubusercontent.com/OceanRama/jev-spire-a10/main/demo/D33-60s.mp4)
 
@@ -21,6 +23,7 @@ We got our first full clear. Playing Ironclad, a Qwen3.5-9B model post-trained o
 | Dec 30, 2026 | **First A10 double-boss clear** on D33. Shared the [v0.1.0 evidence and training core](CHANGELOG.md). |
 | Dec 29, 2026 | Finished the 24,000-decision foundation evaluation and the first 3,200-decision correction round. Both had zero Dev20 wins. |
 | Dec 27, 2026 | The early 7,600-decision checkpoint cleared Act I once on Dev20. |
+| Dec 23–26, 2026 | Compared 2B curricula and selected the [v4b foundation and correction strategy](SCALING.md) for 9B. |
 
 ## How it learned
 
