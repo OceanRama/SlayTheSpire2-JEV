@@ -1,4 +1,4 @@
-# How we trained the Ironclad player
+# Training and evaluation of the Ironclad action ranker
 
 [中文训练说明](README.zh-CN.md) · [Evidence](evaluation/run.json) · [Attribution](CREDITS.md)
 
@@ -65,7 +65,9 @@ One ordered pass per phase, AdamW with weight decay 0.01, groups of four decisio
 
 All student-trajectory labels use the teacher distribution **at the visited state**. Advance both histories with the actual student action, even when S49 prefers something else. Join on trajectory, step and frame. Keep development games out of training. This is supervised distillation with DAgger-style corrections. There was no reward optimization on the winning replay.
 
-## 5. What happened on D33
+## 5. D33 evaluation and action replay
+
+The [decision harness](HARNESS.md) implements the public row mapping, reward exclusions and execution history used to audit these results.
 
 The candidate played 780 decisions from start to terminal WIN in the headless engine. Its training cap was 4,352 tokens per candidate. Evaluation allowed 5,120 and peaked at 4,707 in this game. At temperature 1 the runner selected the top allowed action. The reward-loop rule changed 17 raw first choices. CPU S49 logged a separate recommendation and forced zero actions. Its top row differed from the executed row on 265 steps, including possible equivalent rows.
 

@@ -20,6 +20,8 @@ The player still loses early, and long inputs or menu loops can interrupt play. 
 
 ## What you can run
 
+[Offline decision replay](HARNESS.md) recomputes the action selection for each D33 step from saved pre-mask probabilities. The [integration adapter](harness/adapter.py) accepts a local scorer and public narrator.
+
 The [training core](distill.py) and [prefix implementation](prefix9b.py) are available for inspection and local adaptation. The NumPy example trains a separate small ranker on [lossy features](DATASET_CARD.md). The release omits the checkpoint, LoRA weights, full input sequences, client mod and game host. Its checks verify published records and gradient computations. They do not rerun D33.
 
 [Noncommercial terms](LICENSE) · [Independent upstream licenses](CREDITS.md)

@@ -1,10 +1,10 @@
-# I found the recipe at 2B before scaling to 9B
+# Training recipe selection at 2B and transfer to 9B
 
 [中文](README.zh-CN.md) · [Per-game 2B history](evaluation/recipe_search.csv) · [Training lineage](evaluation/lineage.json) · [9B results](BENCHMARKS.md)
 
-I started locally with Qwen3.5-2B because I wanted to answer a cheaper question first. **Which decisions should the model see, in what proportions, and how much should each count?** For a long time the best evidence I had was a player getting a little farther before dying. I decided to share the project when the larger student finally finished the run.
+The initial Qwen3.5-2B experiments explored decision coverage, sampling ratios, sample weights and the point at which to introduce student trajectories. This smaller model allowed several local iterations before committing to a 9B run.
 
-[YuuLuo's SpireNet](https://github.com/YuuLuo/spirenet) made the experiments possible. It supplied the host and the trained S49 Ironclad expert. I used those capabilities to collect examples, compare different curricula and review the states that my own students reached.
+[YuuLuo's SpireNet](https://github.com/YuuLuo/spirenet) supplied the headless host and S49 Ironclad expert for data collection, teacher labels and evaluation.
 
 ## Seven 2B experiments on the same 20 development seeds
 
@@ -22,13 +22,13 @@ I started locally with Qwen3.5-2B because I wanted to answer a cheaper question 
 
 The counts come from 140 archived attempts, with no missing games. An entry means that the fight began. All seven 2B versions had zero Act II clears. One v4b game hit the step cap. These were exploratory runs with changes to sampling, weights, input presentation and loop handling. They share seeds but do not isolate one causal variable.
 
-### What changed my mind
+### Selection criteria
 
-**Repeating the baseline helped a little.** A second pass over pack2 took Act I clears from three to four. With a fresh 2B adapter, the v4b mix reached six at 24,000 exposures. I expanded coverage across all three acts, adjusted the weighting of decisions to avoid an elite, and gave selection menus more context about the card prompting the choice. This gave me a concrete foundation to try at 9B.
+**Foundation data.** A second pass over pack2 increased Act I clears from three to four. With a fresh 2B adapter, v4b reached six at 24,000 exposures. Changes included broader coverage across all three acts, adjusted weights for avoiding elite fights, and source-card context in selection menus. The 9B foundation reused this v4b index.
 
-**How the corrections entered training mattered to my recipe choice.** I tried concentrating on potions, elite fights, boss fights and pairs where a change in state should change the decision. The v5 student reached the second boss four times, yet cleared Act I less often than v4b. In v6 I included 5,000 student-trajectory decisions during a fresh 24k run. Only three games cleared Act I. For v7 I returned to the v4b checkpoint and used 2,000 corrections in a 20k second phase. Seven games cleared Act I. A further 10k in v8 took that count back to six. This motivated a broad foundation followed by smaller correction rounds. It did not establish an optimal fraction.
+**Correction schedule.** The v5 curriculum emphasized potions, difficult encounters and pairs where changes in context should reverse an action preference. This student reached the Act II boss four times but cleared Act I less often than v4b. In v6, a fresh 24k run included 5,000 student-trajectory decisions and cleared Act I three times. Starting from the v4b checkpoint, v7 included 2,000 corrections in a 20k second phase and cleared Act I seven times. A further 10k in v8 reduced that count to six. These results motivated a broad foundation followed by smaller correction rounds. The optimal fraction remains unknown.
 
-## The handoff between model sizes
+## Transfer between model sizes
 
 ```text
 Qwen3.5-2B + fresh LoRA  →  v4b 24k  →  v5
@@ -49,7 +49,7 @@ The 2B v4b and 9B foundation jobs recorded the same original ordered training in
 
 The 9B run began at zero, reached 7,600 exposures and continued through same-size checkpoints to 24,000. The student then collected its **own** new trajectories. The two follow-ups used 600 and 320 student decisions respectively, mixed with earlier teacher examples. Their data, learning rates and weights are documented in [the method](METHOD.md).
 
-## What can be checked
+## Verification scope
 
 Run `python benchmarks.py` to rebuild both model histories. Run `python verify.py` to check the tables, compare the three training-index digests with the [foundation manifest](data/manifest.json), and audit the public artifacts.
 

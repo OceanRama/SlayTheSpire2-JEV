@@ -9,6 +9,10 @@
 - [x] Complete an A10 Ironclad run through both Act III bosses.
 - [x] Share the [replay](demo/D33-60s.mp4), [method](METHOD.md), [projected data](DATASET_CARD.md) and [paired results](BENCHMARKS.md).
 
+## Public replay tooling
+
+- [x] Reconstruct menu grouping and masked selection from the recorded probabilities in all 780 D33 steps. [Inspect the harness](HARNESS.md).
+
 ## Next experiments
 
 | Question | Evidence to collect |

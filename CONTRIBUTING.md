@@ -14,6 +14,8 @@ Use Python 3.11 or later. From the repository root, run the checks relevant to y
 
 ```sh
 python verify.py
+python test_harness.py
+python -m harness
 python benchmarks.py --check
 python -m pip install numpy
 python ranker.py pilot

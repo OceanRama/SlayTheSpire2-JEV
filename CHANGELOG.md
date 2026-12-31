@@ -2,6 +2,8 @@
 
 ## After v0.1.0
 
+- Added the [decision harness](HARNESS.md), per-row public menu projections and standard-library replay tests. Compare an unmasked decision at step 775 with reward-loop intervention at step 89. The original first-clear logs remain unchanged.
+
 - Documented the [seven earlier 2B experiments](SCALING.md), 140 per-game records and the shared 24k training-index digest. These are historical results. The first-clear release and its results remain unchanged.
 
 ## [v0.1.0](https://github.com/OceanRama/jev-spire-a10/releases/tag/v0.1.0) · 2026-12-30 · First A10 Double Boss Clear

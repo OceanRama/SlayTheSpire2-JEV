@@ -1,5 +1,7 @@
 # Built on SpireNet
 
+See [third-party notices](THIRD_PARTY.md) for the Open-Jev prompt format and the SpireAdvisor frame interface used by the [decision harness](HARNESS.md).
+
 **Without [YuuLuo's SpireNet](https://github.com/YuuLuo/spirenet), we would not have achieved this clear.** Its reinforcement learning, headless infrastructure and trained Ironclad policy supplied the environment and supervision that made this experiment feasible. Please credit SpireNet directly when discussing this work.
 
 | Component | What we used |
