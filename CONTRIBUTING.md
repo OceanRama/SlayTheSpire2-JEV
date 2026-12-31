@@ -4,8 +4,8 @@ Thanks for helping us find out how often a local 9B player can clear A10. Report
 
 ## Pick a starting point
 
-- [Report a bug or reproduction problem](https://github.com/OceanRama/jev-spire-a10/issues/new/choose). Include the commit or release, operating system, Python version, exact command and minimal redacted output.
-- [Propose an experiment](https://github.com/OceanRama/jev-spire-a10/issues/new/choose). State the hypothesis, baseline, proposed change, panel, budget and what would count against the idea.
+- [Report a bug or reproduction problem](https://github.com/OceanRama/SlayTheSpire2-JEV/issues/new/choose). Include the commit or release, operating system, Python version, exact command and minimal redacted output.
+- [Propose an experiment](https://github.com/OceanRama/SlayTheSpire2-JEV/issues/new/choose). State the hypothesis, baseline, proposed change, panel, budget and what would count against the idea.
 - For a documentation correction, a small pull request is welcome. Discuss changes to training objectives, datasets or benchmarks in an issue first.
 
 ## Check a change

@@ -1,26 +1,28 @@
-# JEV Spire A10 ｜ 单卡 9B 语言模型的动作排序与实战评测
+# 杀戮尖塔 2 — JEV（Slay the Spire 2）
 
-**在一张 RTX 4090 上完成后训练的 Qwen3.5-9B，使用铁甲战士首次通关《杀戮尖塔 2》进阶 10。** 模型在开发种子 D33 上执行了 780 个动作，击败 4 个 Boss，包括第三幕连续两场 Boss 战。后续研究将检验这一结果能否在更多独立种子上重复。
+**我们在单张 RTX 4090 上对本地大语言模型 Qwen3.5-9B 进行后训练，让它操控铁甲战士打通了《杀戮尖塔 2》进阶 10（A10）。** 这次首通发生在开发种子 [D33](evaluation/run.json)。模型执行了 780 个动作，击败 4 个 Boss，包括第三幕连续两场 Boss 战。陌生种子上的胜率仍待验证。
 
 实验从本地 Qwen3.5-2B 冷启动开始。七轮配方实验在同一组 20 个开发种子上累计运行 140 局，均未通关。随后将选定的 24,000 条基础训练数据迁移到 9B，独立初始化 LoRA 和打分头，并针对 9B 自身轨迹进行两轮纠偏。
 
+[JEV 决策程序](HARNESS.zh-CN.md)把玩家可见的游戏状态和合法动作组织成候选输入。本地模型对候选动作联合打分，程序执行允许范围内得分最高的动作。
+
 **没有 [YuuLuo 的 SpireNet](https://github.com/YuuLuo/spirenet)，就没有这次通关。** SpireNet 提供无界面宿主、公开状态与合法动作接口，以及负责训练监督的 S49 铁甲战士策略。感谢 YuuLuo 和所有上游贡献者。
 
-[观看一分钟决策回放](https://oceanrama.github.io/jev-spire-a10/zh.html) · [决策 Harness](HARNESS.zh-CN.md) · [从 2B 到 9B](SCALING.md) · [训练数据](DATASET_CARD.md) · [历代成绩](BENCHMARKS.md) · [English](README.md)
+[观看一分钟决策回放](https://oceanrama.github.io/SlayTheSpire2-JEV/zh.html) · [决策 Harness](HARNESS.zh-CN.md) · [从 2B 到 9B](SCALING.md) · [训练数据](DATASET_CARD.md) · [历代成绩](BENCHMARKS.md) · [English](README.md)
 
-[![剩余 15 点生命时，JEV 先出欺凌，再出重锤+。右侧显示候选动作概率和 S49 建议。点击观看一分钟回放。](demo/D33-decisions-zh.webp)](https://oceanrama.github.io/jev-spire-a10/zh.html)
+[![剩余 15 点生命时，JEV 先出欺凌，再出重锤+。右侧显示候选动作概率和 S49 建议。点击观看一分钟回放。](demo/D33-decisions-zh.webp)](https://oceanrama.github.io/SlayTheSpire2-JEV/zh.html)
 
 **15 点生命，最后两次出牌。** [第 774 步](evaluation/decisions.jsonl#L775)，S49 建议打出重锤+，JEV 选择了欺凌（28.94%），造成 33 点伤害。首领剩余 69 点生命。[第 775 步](evaluation/decisions.jsonl#L776)，重锤+（27.40%）略高于大奖+（26.36%），成为最后一击。
 
-绿色标出实际执行的动作，百分比表示 JEV 分配给各动作类的概率。S49 只记录建议。[一分钟剪辑](https://oceanrama.github.io/jev-spire-a10/zh.html)保留了两场战斗 96 次决策中的 32 次。[无图表原版录像](demo/D33-60s.mp4)
+绿色标出实际执行的动作，百分比表示 JEV 分配给各动作类的概率。S49 只记录建议。[一分钟剪辑](https://oceanrama.github.io/SlayTheSpire2-JEV/zh.html)保留了两场战斗 96 次决策中的 32 次。[无图表原版录像](demo/D33-60s.mp4)
 
 ## 快速验证
 
 在 Python 3.11 或更新版本中运行以下命令。决策回放只使用标准库，无需游戏和 GPU。
 
 ```sh
-git clone https://github.com/OceanRama/jev-spire-a10.git
-cd jev-spire-a10
+git clone https://github.com/OceanRama/SlayTheSpire2-JEV.git
+cd SlayTheSpire2-JEV
 python -m harness --step 774
 python -m harness --step 775
 python -m harness --step 89
@@ -72,15 +74,15 @@ v6 在初始训练中混入 5,000 条学生轨迹样本，通过第一幕 3 局�
 
 | 日期（太平洋时间） | 里程碑 |
 | --- | --- |
-| 2026-12-30 | 第一次打通 A10 双 Boss，发布 [v0.1.0](https://github.com/OceanRama/jev-spire-a10/releases/tag/v0.1.0)，分享训练核心、数据和实机回放。 |
+| 2026-12-30 | 第一次打通 A10 双 Boss，发布 [v0.1.0](https://github.com/OceanRama/SlayTheSpire2-JEV/releases/tag/v0.1.0)，分享训练核心、数据和实机回放。 |
 | 2026-12-29 | 完成 24,000 条基础训练的验收和第一轮 3,200 条纠偏。两个版本在 Dev20 都没通关。 |
 | 2026-12-27 | 最初的 7,600 条版本，在 Dev20 里有 1 局过了第一幕。 |
 | 2026-12-23 至 26 | 用 2B 比较三幕数据配方，比较重复训练、重新配比和分阶段纠偏。 |
 
 Pilot 在 Dev20 比 v9d 多通过第一幕 1 局，在 D21–50 少通过 1 局。后一个面板中，Pilot 进入第二幕 Boss 战 5 次，获胜 1 次。下一步将分别评估到达 Boss 和击败 Boss 的能力，再通过独立种子检验通关率。[研究计划](ROADMAP.md) · [评测限制与版本差异](BENCHMARKS.md)
 
-欢迎[反馈复现问题或提出实验建议](https://github.com/OceanRama/jev-spire-a10/issues/new/choose)。[贡献说明](CONTRIBUTING.md) · [模型卡](MODEL_CARD.md) · [数据卡](DATASET_CARD.md) · [如何引用](CITATION.cff) · [版本记录](CHANGELOG.md)
+欢迎[反馈复现问题或提出实验建议](https://github.com/OceanRama/SlayTheSpire2-JEV/issues/new/choose)。[贡献说明](CONTRIBUTING.md) · [模型卡](MODEL_CARD.md) · [数据卡](DATASET_CARD.md) · [如何引用](CITATION.cff) · [版本记录](CHANGELOG.md)
 
 [《杀戮尖塔 2》Steam 页面](https://store.steampowered.com/app/2868840/Slay_the_Spire_2/) · [致谢与上游项目](CREDITS.md) · [许可](LICENSE)
 
-原创代码和数据供非商业研究与分享。**商用须事先获得 OceanRama 书面许可**，可通过 [GitHub Issues](https://github.com/OceanRama/jev-spire-a10/issues) 联系。上游项目与游戏素材保留各自权利。
+原创代码和数据供非商业研究与分享。**商用须事先获得 OceanRama 书面许可**，可通过 [GitHub Issues](https://github.com/OceanRama/SlayTheSpire2-JEV/issues) 联系。上游项目与游戏素材保留各自权利。

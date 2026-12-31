@@ -1,28 +1,30 @@
-# JEV Spire A10
+# Slay the Spire 2 — JEV
 
-[![Research checks](https://github.com/OceanRama/jev-spire-a10/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/OceanRama/jev-spire-a10/actions/workflows/verify.yml) [![First clear](https://img.shields.io/badge/first_clear-v0.1.0-146b52)](https://github.com/OceanRama/jev-spire-a10/releases/tag/v0.1.0) [![Source available](https://img.shields.io/badge/source_available-noncommercial-475569)](LICENSE)
+[![Research checks](https://github.com/OceanRama/SlayTheSpire2-JEV/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/OceanRama/SlayTheSpire2-JEV/actions/workflows/verify.yml) [![First clear](https://img.shields.io/badge/first_clear-v0.1.0-146b52)](https://github.com/OceanRama/SlayTheSpire2-JEV/releases/tag/v0.1.0) [![Source available](https://img.shields.io/badge/source_available-noncommercial-475569)](LICENSE)
 
-**A locally post-trained Qwen3.5-9B completed an Ascension 10 Ironclad run in Slay the Spire 2.** The player made 780 decisions and defeated four bosses, including both Act III encounters. This first clear occurred on development seed D33. The research goal is to improve consistency across unfamiliar seeds.
+**A local Qwen3.5-9B agent cleared Ascension 10 (A10) as Ironclad in Slay the Spire 2.** On development seed [D33](evaluation/run.json), it made 780 decisions and defeated four bosses, including both Act III bosses. This was our first clear. We have yet to measure the win rate on unseen seeds.
 
-The project began with seven local Qwen3.5-2B experiments on 20 fixed development seeds. None of the 140 attempts cleared the game. The selected 24,000-decision training index was then reused with a fresh 9B adapter on one RTX 4090. Two subsequent correction phases used the 9B student's own trajectories.
+We used a single RTX 4090 for 9B post-training. Seven earlier Qwen3.5-2B experiments on 20 fixed development seeds produced no wins in 140 attempts. We transferred the 24,000-decision data recipe to a fresh 9B adapter, then collected trajectories from the 9B agent for two rounds of corrections.
+
+The [JEV decision harness](HARNESS.md) turns visible game state and legal actions into candidate prompts. The local LLM scores the candidates jointly. The harness executes the highest-ranked allowed action.
 
 **This clear would not have happened without [YuuLuo's SpireNet](https://github.com/YuuLuo/spirenet).** SpireNet provided the headless host, legal-action interface and the trained S49 expert we learned from. Thank you, YuuLuo and contributors.
 
-[中文介绍](README.zh-CN.md) · [Watch the 60-second decision replay](https://oceanrama.github.io/jev-spire-a10/) · [Decision harness](HARNESS.md) · [2B to 9B](SCALING.md) · [Training method](METHOD.md) · [Benchmarks](BENCHMARKS.md)
+[中文介绍](README.zh-CN.md) · [Watch the 60-second decision replay](https://oceanrama.github.io/SlayTheSpire2-JEV/) · [Decision harness](HARNESS.md) · [2B to 9B](SCALING.md) · [Training method](METHOD.md) · [Benchmarks](BENCHMARKS.md)
 
-[![Watch JEV play Bully and Bludgeon+ with 15 HP left. The chart shows the candidate probabilities and the S49 recommendation.](demo/D33-decisions-en.webp)](https://oceanrama.github.io/jev-spire-a10/)
+[![Watch JEV play Bully and Bludgeon+ with 15 HP left. The chart shows the candidate probabilities and the S49 recommendation.](demo/D33-decisions-en.webp)](https://oceanrama.github.io/SlayTheSpire2-JEV/)
 
 **15 HP, two decisions.** At [step 774](evaluation/decisions.jsonl#L775), S49 recommended Bludgeon+. JEV played Bully (28.94%), dealing 33 damage. With the boss at 69 HP, JEV ranked Bludgeon+ (27.40%) just ahead of Jackpot+ (26.36%) and finished the fight at [step 775](evaluation/decisions.jsonl#L776).
 
-Green marks the action played. Percentages show the probability JEV assigned to each action class. S49 only observed. The [minute edit](https://oceanrama.github.io/jev-spire-a10/) includes 32 of 96 decisions across the two fights. [Original clip without charts](demo/D33-60s.mp4).
+Green marks the action played. Percentages show the probability JEV assigned to each action class. S49 only observed. The [minute edit](https://oceanrama.github.io/SlayTheSpire2-JEV/) includes 32 of 96 decisions across the two fights. [Original clip without charts](demo/D33-60s.mp4).
 
 ## Reproduce the action selection
 
 The public harness uses Python 3.11+ and the standard library. No game, GPU or model download is required for offline replay.
 
 ```sh
-git clone https://github.com/OceanRama/jev-spire-a10.git
-cd jev-spire-a10
+git clone https://github.com/OceanRama/SlayTheSpire2-JEV.git
+cd SlayTheSpire2-JEV
 python -m harness --step 774
 python -m harness --step 775
 python -m harness --step 89
@@ -69,10 +71,10 @@ For the CPU baseline, install NumPy and run `python ranker.py pilot`. The report
 
 ## Follow or contribute
 
-See the [model card](MODEL_CARD.md) and [dataset card](DATASET_CARD.md) for what is available. [Report a reproduction issue or suggest an experiment](https://github.com/OceanRama/jev-spire-a10/issues/new/choose). See [contributing](CONTRIBUTING.md), [citation](CITATION.cff) and [release history](CHANGELOG.md).
+See the [model card](MODEL_CARD.md) and [dataset card](DATASET_CARD.md) for what is available. [Report a reproduction issue or suggest an experiment](https://github.com/OceanRama/SlayTheSpire2-JEV/issues/new/choose). See [contributing](CONTRIBUTING.md), [citation](CITATION.cff) and [release history](CHANGELOG.md).
 
 ## Use and attribution
 
-[Noncommercial research and sharing license](LICENSE). **Commercial use of our contributions requires prior written permission from OceanRama.** [Contact via Issues](https://github.com/OceanRama/jev-spire-a10/issues). Upstream terms and third-party rights remain separate.
+[Noncommercial research and sharing license](LICENSE). **Commercial use of our contributions requires prior written permission from OceanRama.** [Contact via Issues](https://github.com/OceanRama/SlayTheSpire2-JEV/issues). Upstream terms and third-party rights remain separate.
 
 [Slay the Spire 2 by Mega Crit](https://store.steampowered.com/app/2868840/Slay_the_Spire_2/) · [SpireNet](https://github.com/YuuLuo/spirenet) · [SpireAdvisor](https://github.com/YuuLuo/spire-advisor) · [Open-Jev](https://github.com/Zefan-Cai/Open-Jev) · [Qwen](https://huggingface.co/Qwen/Qwen3.5-9B) · [Detailed credits](CREDITS.md)

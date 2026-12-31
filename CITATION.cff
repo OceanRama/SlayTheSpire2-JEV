@@ -1,17 +1,20 @@
 cff-version: 1.2.0
 message: "Please cite the release you used and credit YuuLuo's SpireNet for the host and S49 teacher."
-title: "JEV Spire A10: Local 9B Action Ranking for Slay the Spire 2"
+title: "Slay the Spire 2 — JEV: Local LLM Post-Training for Ascension 10"
 type: software
 authors:
   - name: "OceanRama"
     website: "https://github.com/OceanRama"
 version: "0.1.0"
 date-released: "2026-12-30"
-repository-code: "https://github.com/OceanRama/jev-spire-a10"
-url: "https://github.com/OceanRama/jev-spire-a10/releases/tag/v0.1.0"
-license-url: "https://github.com/OceanRama/jev-spire-a10/blob/v0.1.0/LICENSE"
+repository-code: "https://github.com/OceanRama/SlayTheSpire2-JEV"
+url: "https://github.com/OceanRama/SlayTheSpire2-JEV/releases/tag/v0.1.0"
+license-url: "https://github.com/OceanRama/SlayTheSpire2-JEV/blob/v0.1.0/LICENSE"
 keywords:
   - imitation learning
   - action ranking
   - SpireNet
   - Slay the Spire 2
+  - Qwen3.5-9B
+  - LLM post-training
+  - knowledge distillation
