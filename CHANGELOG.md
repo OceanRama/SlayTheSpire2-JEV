@@ -2,6 +2,8 @@
 
 ## After v0.1.0
 
+- Added [English](https://oceanrama.github.io/jev-spire-a10/) and [Chinese](https://oceanrama.github.io/jev-spire-a10/zh.html) video players. The README previews slow down the last two choices. The one-minute edit shows JEV action probabilities and S49 recommendations at 32 [recorded decision times](demo/bosses.json). The original clip and logs are unchanged.
+
 - Added the [decision harness](HARNESS.md), per-row public menu projections and standard-library replay tests. Compare an unmasked decision at step 775 with reward-loop intervention at step 89. The original first-clear logs remain unchanged.
 
 - Documented the [seven earlier 2B experiments](SCALING.md), 140 per-game records and the shared 24k training-index digest. These are historical results. The first-clear release and its results remain unchanged.

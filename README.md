@@ -8,11 +8,13 @@ The project began with seven local Qwen3.5-2B experiments on 20 fixed developmen
 
 **This clear would not have happened without [YuuLuo's SpireNet](https://github.com/YuuLuo/spirenet).** SpireNet provided the headless host, legal-action interface and the trained S49 expert we learned from. Thank you, YuuLuo and contributors.
 
-[中文介绍](README.zh-CN.md) · [60-second replay](https://github.com/OceanRama/jev-spire-a10/releases/download/v0.1.0/D33-60s.mp4) · [Decision harness](HARNESS.md) · [2B to 9B](SCALING.md) · [Training method](METHOD.md) · [Benchmarks](BENCHMARKS.md)
+[中文介绍](README.zh-CN.md) · [Watch the 60-second decision replay](https://oceanrama.github.io/jev-spire-a10/) · [Decision harness](HARNESS.md) · [2B to 9B](SCALING.md) · [Training method](METHOD.md) · [Benchmarks](BENCHMARKS.md)
 
-[![15 HP left. Bludgeon+ finishes the second Act III boss. Click for the one-minute clip.](demo/finish.gif)](https://raw.githubusercontent.com/OceanRama/jev-spire-a10/main/demo/D33-60s.mp4)
+[![Watch JEV play Bully and Bludgeon+ with 15 HP left. The chart shows the candidate probabilities and the S49 recommendation.](demo/D33-decisions-en.webp)](https://oceanrama.github.io/jev-spire-a10/)
 
-With **15 HP remaining** against a boss at 69 HP, the player ranked Bludgeon+ at 27.40% and Jackpot+ at 26.36%. The first action ended the fight. See [step 775](evaluation/decisions.jsonl#L776) or 00:53 in the client replay.
+**15 HP, two decisions.** At [step 774](evaluation/decisions.jsonl#L775), S49 recommended Bludgeon+. JEV played Bully (28.94%), dealing 33 damage. With the boss at 69 HP, JEV ranked Bludgeon+ (27.40%) just ahead of Jackpot+ (26.36%) and finished the fight at [step 775](evaluation/decisions.jsonl#L776).
+
+Green marks the action played. Percentages show the probability JEV assigned to each action class. S49 only observed. The [minute edit](https://oceanrama.github.io/jev-spire-a10/) includes 32 of 96 decisions across the two fights. [Original clip without charts](demo/D33-60s.mp4).
 
 ## Reproduce the action selection
 
@@ -21,6 +23,7 @@ The public harness uses Python 3.11+ and the standard library. No game, GPU or m
 ```sh
 git clone https://github.com/OceanRama/jev-spire-a10.git
 cd jev-spire-a10
+python -m harness --step 774
 python -m harness --step 775
 python -m harness --step 89
 python -m harness

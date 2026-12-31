@@ -6,11 +6,13 @@
 
 **没有 [YuuLuo 的 SpireNet](https://github.com/YuuLuo/spirenet)，就没有这次通关。** SpireNet 提供无界面宿主、公开状态与合法动作接口，以及负责训练监督的 S49 铁甲战士策略。感谢 YuuLuo 和所有上游贡献者。
 
-[一分钟实机回放](https://github.com/OceanRama/jev-spire-a10/releases/download/v0.1.0/D33-60s.mp4) · [决策 Harness](HARNESS.zh-CN.md) · [从 2B 到 9B](SCALING.md) · [训练数据](DATASET_CARD.md) · [历代成绩](BENCHMARKS.md) · [English](README.md)
+[观看一分钟决策回放](https://oceanrama.github.io/jev-spire-a10/zh.html) · [决策 Harness](HARNESS.zh-CN.md) · [从 2B 到 9B](SCALING.md) · [训练数据](DATASET_CARD.md) · [历代成绩](BENCHMARKS.md) · [English](README.md)
 
-[![铁甲战士，15 血，重锤+ 终结永世沙漏](demo/finish.gif)](https://raw.githubusercontent.com/OceanRama/jev-spire-a10/main/demo/D33-60s.mp4)
+[![剩余 15 点生命时，JEV 先出欺凌，再出重锤+。右侧显示候选动作概率和 S49 建议。点击观看一分钟回放。](demo/D33-decisions-zh.webp)](https://oceanrama.github.io/jev-spire-a10/zh.html)
 
-第三幕最后一战第 7 回合，铁甲战士剩余 15 点生命，永世沙漏剩余 69 点生命。「重锤+」以 27.40% 的动作概率排在「大奖+」的 26.36% 之前，完成最后一击。见[第 775 步](evaluation/decisions.jsonl#L776)和回放第 53 秒。
+**15 点生命，最后两次出牌。** [第 774 步](evaluation/decisions.jsonl#L775)，S49 建议打出重锤+，JEV 选择了欺凌（28.94%），造成 33 点伤害。首领剩余 69 点生命。[第 775 步](evaluation/decisions.jsonl#L776)，重锤+（27.40%）略高于大奖+（26.36%），成为最后一击。
+
+绿色标出实际执行的动作，百分比表示 JEV 分配给各动作类的概率。S49 只记录建议。[一分钟剪辑](https://oceanrama.github.io/jev-spire-a10/zh.html)保留了两场战斗 96 次决策中的 32 次。[无图表原版录像](demo/D33-60s.mp4)
 
 ## 快速验证
 
@@ -19,6 +21,7 @@
 ```sh
 git clone https://github.com/OceanRama/jev-spire-a10.git
 cd jev-spire-a10
+python -m harness --step 774
 python -m harness --step 775
 python -m harness --step 89
 python -m harness
