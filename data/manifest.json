@@ -1,0 +1,53 @@
+[
+  {
+    "file": "foundation.jsonl.gz",
+    "sha256": "9c9538b2a222d932eacdd0162e3aa6be2acb36c8af1917e30c4890d3bcf0b635",
+    "rows": 24000,
+    "classes": 169261,
+    "unique_frames_so_far": 24000,
+    "original_index_sha256": "508a4823656ee442ad4fd46c90df4829c71e59100c4959ee3e3f47f4b88c080f",
+    "optimizer": {
+      "seed": 20261226,
+      "adapter_lr_max": 5e-05,
+      "adapter_lr_min": 1.5e-05,
+      "head_lr_max": 0.0001,
+      "head_lr_min": 3e-05,
+      "weight_decay": 0.01,
+      "lr_horizon_exposures": 24000
+    }
+  },
+  {
+    "file": "corrections.jsonl.gz",
+    "sha256": "3170d7156d4aaebfc9bab5d7d0e88f371c5e5844fa2b32953cb2c40cb7758b51",
+    "rows": 3200,
+    "classes": 24501,
+    "unique_frames_so_far": 24600,
+    "original_index_sha256": "9cc9e729b9a1e8e05ea5ea74306d347fe003801f647badc78220041bba34e8b5",
+    "optimizer": {
+      "seed": 20261229,
+      "adapter_lr_max": 2e-05,
+      "adapter_lr_min": 6e-06,
+      "head_lr_max": 4e-05,
+      "head_lr_min": 1.2e-05,
+      "weight_decay": 0.01,
+      "lr_horizon_exposures": 3200
+    }
+  },
+  {
+    "file": "pilot.jsonl.gz",
+    "sha256": "5570751975c36cea727b496170d8d0516697582ef083694301b6bb50980d39a8",
+    "rows": 1600,
+    "classes": 12099,
+    "unique_frames_so_far": 24920,
+    "original_index_sha256": "253b25e89e375cd8ef530391c563a792087185e72c849786306e947ac04f5d21",
+    "optimizer": {
+      "seed": 20261230,
+      "adapter_lr_max": 1.5e-05,
+      "adapter_lr_min": 4e-06,
+      "head_lr_max": 3e-05,
+      "head_lr_min": 8e-06,
+      "weight_decay": 0.01,
+      "lr_horizon_exposures": 1600
+    }
+  }
+]

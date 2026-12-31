@@ -1,0 +1,77 @@
+{
+  "seed": "DVBEJWR95U9F",
+  "steps": 780,
+  "cutoff": "terminal",
+  "win": true,
+  "bosses": 4,
+  "boss_entries": [
+    {
+      "step": 184,
+      "floor": 17,
+      "hp": 68
+    },
+    {
+      "step": 445,
+      "floor": 33,
+      "hp": 65
+    },
+    {
+      "step": 678,
+      "floor": 48,
+      "hp": 74
+    },
+    {
+      "step": 735,
+      "floor": 49,
+      "hp": 30
+    }
+  ],
+  "elites": 7,
+  "floor": 49,
+  "max_length": 4707,
+  "ascension": 10,
+  "reset_flags": 15131,
+  "engine": "v0.114.0",
+  "client": "v0.115.0",
+  "source_trace_sha256": "bb53811ef016a62f42336e423c4ae2fe3413c9627942966ebce4116a47e5e1de",
+  "checkpoint_manifest_sha256": "c5068c3724874800cee51714f167ece9e309bc439a0480c6e2e1f0abd5afe302",
+  "clip": {
+    "cuts": [
+      [
+        0,
+        96
+      ],
+      [
+        2660,
+        2825
+      ],
+      [
+        3535,
+        3782
+      ],
+      [
+        4305,
+        4581
+      ],
+      [
+        4716,
+        4811
+      ],
+      [
+        6540,
+        6850
+      ],
+      [
+        7015,
+        7263
+      ],
+      [
+        7465,
+        7828
+      ]
+    ],
+    "fps": 30,
+    "frames": 1800,
+    "sha256": "6e774ce1f186550a4f9a4ee2672f87ed3e73f6d850039f395b3f101c59a530cf"
+  }
+}
