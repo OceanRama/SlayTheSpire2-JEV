@@ -4,6 +4,7 @@ import hashlib
 import json
 import math
 from collections import Counter
+from benchmarks import verify_table
 from ranker import ROOT, rows, support
 
 
@@ -21,6 +22,7 @@ def read(name):
 
 
 def verify():
+    verify_table()
     seen = set()
     manifest = read("data/manifest.json")
     totals = [(24000, 0, 211), (2600, 600, 60), (1280, 320, 40)]
@@ -86,7 +88,10 @@ def verify():
         check(tuple(counts[k] for k in ("win","death","unresolved")) == expected, "outcomes")
     check(pairs[12]["pilot_outcome"] == "win" and pairs[12]["v9d_outcome"] == "unresolved",
           "D33 paired outcome")
-    print("OK: 24,920 unique training frames, 30 pairs, 780 actions, 96 boss decisions, 60 s")
+    check(int(pairs[12]["pilot_actions"]) == len(trace)
+          and int(pairs[12]["pilot_boss_kills"]) == run["bosses"]
+          and int(pairs[12]["pilot_floor"]) == run["floor"], "D33 panel identity")
+    print("OK: 24,920 unique training frames, 6 benchmark rows, 780 actions, 96 boss decisions, 60 s")
 
 
 if __name__ == "__main__":

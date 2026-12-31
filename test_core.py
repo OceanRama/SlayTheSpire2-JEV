@@ -3,6 +3,27 @@ from ranker import class_targets, rows
 
 
 class Tests(unittest.TestCase):
+    def test_panel_accounting(self):
+        from benchmarks import check_attempt
+
+        row = dict(p_outcome="unresolved", p_stop="over_limit", p_floor="38",
+                   p_boss_entries="2", p_boss_kills="2", p_actions="477")
+        self.assertEqual(check_attempt(row, "p"), ("unresolved", 2, 477))
+        for change in [{"p_outcome": "death"}, {"p_stop": "terminal"},
+                       {"p_stop": "terminal", "p_outcome": "win"}, {"p_boss_entries": "1"}]:
+            with self.assertRaises(ValueError):
+                check_attempt({**row, **change}, "p")
+
+    def test_benchmark_drift(self):
+        from unittest.mock import patch
+        import benchmarks
+
+        benchmarks.verify_table()
+        changed = benchmarks.table().replace("28,800", "28,801")
+        with patch.object(benchmarks, "table", return_value=changed):
+            with self.assertRaises(ValueError):
+                benchmarks.verify_table()
+
     def test_merge(self):
         self.assertEqual(class_targets([[0, 2], [1]], [.25, .5, .25]), [.5, .5])
         with self.assertRaises(ValueError):

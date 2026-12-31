@@ -1,0 +1,12 @@
+# Changelog
+
+## [v0.1.0](https://github.com/OceanRama/jev-spire-a10/releases/tag/v0.1.0) · 2026-12-30 · First A10 Double Boss Clear
+
+Our first recorded full A10 Ironclad clear with a locally post-trained Qwen3.5-9B. Based on the [original research snapshot](https://github.com/OceanRama/jev-spire-a10/commit/e874e17eae1d6cb7a9ddfeac9694fef383cc9d3a).
+
+- Shared the silent client replay, D33 decision log, 96 boss action alignments and 30 paired development results.
+- Published the [training method](METHOD.md), core PyTorch scoring and distillation code, projected training features and CPU baseline.
+- Added [Dev20 checkpoint history](evaluation/dev20.csv) and an automated comparison between [reported results](BENCHMARKS.md) and both per-game CSVs.
+- Documented [model](MODEL_CARD.md) and [dataset](DATASET_CARD.md) limitations, [research plans](ROADMAP.md), [upstream contributions](CREDITS.md) and [how to contribute](CONTRIBUTING.md).
+
+This release preserves a development milestone. It does not establish a stable win rate. Model weights and the playable game runtime are excluded.

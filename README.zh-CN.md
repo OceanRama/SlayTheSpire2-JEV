@@ -1,12 +1,24 @@
-# 一张 4090，怎样教 9B 模型打通《杀戮尖塔 2》A10 双 Boss
+# JEV Spire A10 ｜ 一张 4090，第一次打通 A10 双 Boss
+
+**在本地做后训练的 9B 模型，能多稳定地打通《杀戮尖塔 2》进阶 10？**
+
+第一次看到它用铁甲战士打完三幕、击败第四个 Boss，我特别开心，决定把这一路的做法和数据分享出来。接下来我会继续提高通关率，把每一版的进步和退步都记录在这里。
 
 **没有 [YuuLuo 的 SpireNet](https://github.com/YuuLuo/spirenet)，就没有这次通关。** SpireNet 提供了在真实游戏引擎中自动跑局的环境、公开状态和合法动作接口，以及已经练会打牌的 S49 铁甲战士策略。我们从这位老师身上学到了大量对局经验。感谢 YuuLuo 和项目贡献者。
 
-[一分钟游戏画面](https://raw.githubusercontent.com/OceanRama/jev-spire-a10/main/demo/D33-60s.mp4) · [训练数据](data/README.md) · [通关局 780 步](evaluation/decisions.jsonl) · [30 局对照](evaluation/pairs.csv) · [English](README.md)
+[一分钟游戏画面](https://raw.githubusercontent.com/OceanRama/jev-spire-a10/main/demo/D33-60s.mp4) · [训练数据](data/README.md) · [通关局 780 步](evaluation/decisions.jsonl) · [历代成绩](BENCHMARKS.md) · [研究计划](ROADMAP.md) · [English](README.md)
 
 [![铁甲战士，15 血，重锤+ 终结永世沙漏](demo/finish.gif)](https://raw.githubusercontent.com/OceanRama/jev-spire-a10/main/demo/D33-60s.mp4)
 
 第三幕最后一战第 7 回合，铁甲战士只剩 **15 血**，永世沙漏还剩 **69 血**。模型给「重锤+」的概率是 27.40%，第二名是 26.36%。它打出了重锤，结束战斗。这个瞬间在短片第 53 秒附近，原始记录是第 775 步（从 0 计）。
+
+## 项目进展
+
+| 日期（太平洋时间） | 里程碑 |
+| --- | --- |
+| 2026-12-30 | 第一次打通 A10 双 Boss，发布 [v0.1.0](https://github.com/OceanRama/jev-spire-a10/releases/tag/v0.1.0)，分享训练核心、数据和实机回放。 |
+| 2026-12-29 | 完成 24,000 条基础训练的验收和第一轮 3,200 条纠偏。两个版本在 Dev20 都没通关。 |
+| 2026-12-27 | 最初的 7,600 条版本，在 Dev20 里有 1 局过了第一幕。 |
 
 ## 我们怎么训练
 
@@ -32,8 +44,8 @@
 
 | 开发集 | v9d 胜 / 死亡 / 未决 | pilot 胜 / 死亡 / 未决 |
 | --- | ---: | ---: |
-| Dev20 | 0 / 18 / 2 | 0 / 16 / 4 |
-| D21–50 | 0 / 23 / 7 | **1 / 27 / 2** |
+| [Dev20](evaluation/dev20.csv) | 0 / 18 / 2 | 0 / 16 / 4 |
+| [D21–50](evaluation/pairs.csv) | 0 / 23 / 7 | **1 / 27 / 2** |
 
 两组均无缺失。D33 的基线在第 24 层触发房间限步，胜负未知。双方都有确定终局的 23 对全部双败。**可以确认一次完整通关，尚不能证明续训提高了胜率。**
 
@@ -41,15 +53,26 @@
 - 胜局在 v0.114.0 无界面引擎中完成。录像在 v0.115.0 客户端分别载入两场战斗回放，逐步比对 55 + 41 个动作。第 711 步钢笔尖计数显示有 10 与 0 的差异，实际动作一致。短片经剪辑、无声。
 - 本仓库发布训练核心、数值特征、标签、权重和审计记录。原始输入含游戏文本，公开数据改用有损的 token 直方图，可跑小型基线，无法据此原样重训通关模型。详见[算法与学习率](METHOD.md)及[数据字典](data/README.md)。
 
+## 接下来要解决什么
+
+同样是第一幕，Pilot 在 Dev20 比 v9d 多过了 1 局，在 D21–50 却少过了 1 局。在后面这 30 局里，它有 5 次见到第二幕 Boss，只赢了 1 次。下一步我想先弄清楚，怎样让它更常走到第二幕、也更常活着走出来。
+
+以后会保留同一批开发种子的逐局对照，再用没参与调试的新种子检验通关率。最早的 7,600 条版本每房间统一限制 80 步，后续改为非战斗 60 步、单回合 60 步、整场战斗 320 步。比较早期成绩时要把这一变化考虑进去。详见[成绩表](BENCHMARKS.md)和[研究计划](ROADMAP.md)。
+
 ## 本地验证
 
 ```sh
+git clone https://github.com/OceanRama/jev-spire-a10.git
+cd jev-spire-a10
 python verify.py
+python benchmarks.py
 python -m pip install numpy
 python ranker.py pilot
 ```
 
-第一条命令只用标准库。第二、三条运行压缩特征上的小型训练示例。已安装 PyTorch 时可用 `python test_core.py` 核对分块反传和完整反传的梯度。
+建议使用 Python 3.11 或更新版本。`verify.py` 校验公开记录，`benchmarks.py` 从逐局结果重算成绩表，两者都只用标准库。`ranker.py pilot` 运行压缩特征上的小型训练示例。已安装 PyTorch 时可用 `python test_core.py` 核对分块反传和完整反传的梯度。
+
+欢迎[反馈复现问题或提出实验建议](https://github.com/OceanRama/jev-spire-a10/issues/new/choose)。[贡献说明](CONTRIBUTING.md) · [模型卡](MODEL_CARD.md) · [数据卡](DATASET_CARD.md) · [如何引用](CITATION.cff) · [版本记录](CHANGELOG.md)
 
 [《杀戮尖塔 2》Steam 页面](https://store.steampowered.com/app/2868840/Slay_the_Spire_2/) · [致谢与上游项目](CREDITS.md) · [许可](LICENSE)
 

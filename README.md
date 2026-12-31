@@ -1,14 +1,26 @@
 # JEV Spire A10
 
-**A locally post-trained Qwen3.5-9B cleared Slay the Spire 2 on Ascension 10 as Ironclad, including both Act III bosses.** One RTX 4090, 780 decisions, 4 bosses. One recorded development win.
+[![Research checks](https://github.com/OceanRama/jev-spire-a10/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/OceanRama/jev-spire-a10/actions/workflows/verify.yml) [![First clear](https://img.shields.io/badge/first_clear-v0.1.0-146b52)](https://github.com/OceanRama/jev-spire-a10/releases/tag/v0.1.0) [![Source available](https://img.shields.io/badge/source_available-noncommercial-475569)](LICENSE)
+
+**Can a locally trained 9B player consistently beat Slay the Spire 2 on Ascension 10?**
+
+We got our first full clear. Playing Ironclad, a Qwen3.5-9B model post-trained on a single RTX 4090 made 780 decisions and defeated four bosses, including both Act III fights. That was the moment I decided to share the project. Now I want to see how often it can do it again.
 
 **This clear would not have happened without [YuuLuo's SpireNet](https://github.com/YuuLuo/spirenet).** SpireNet provided the headless host, legal-action interface and the trained S49 expert we learned from. Thank you, YuuLuo and contributors.
 
-[中文介绍和训练方式](README.zh-CN.md) · [Watch the 60-second replay](https://raw.githubusercontent.com/OceanRama/jev-spire-a10/main/demo/D33-60s.mp4) · [Method](METHOD.md) · [Training data](data/README.md) · [Credits](CREDITS.md)
+[中文介绍](README.zh-CN.md) · [60-second replay](https://raw.githubusercontent.com/OceanRama/jev-spire-a10/main/demo/D33-60s.mp4) · [Method](METHOD.md) · [Training data](DATASET_CARD.md) · [Benchmarks](BENCHMARKS.md) · [Roadmap](ROADMAP.md)
 
 [![15 HP left. Bludgeon+ finishes the second Act III boss. Click for the one-minute clip.](demo/finish.gif)](https://raw.githubusercontent.com/OceanRama/jev-spire-a10/main/demo/D33-60s.mp4)
 
 **15 HP left.** With 69 HP to take off the last boss, the student ranked Bludgeon+ first by just 1.04 percentage points. [Inspect step 775](evaluation/decisions.jsonl#L776) or jump to 00:53 in the silent clip.
+
+## Milestones
+
+| Date (Pacific time) | What changed |
+| --- | --- |
+| Dec 30, 2026 | **First A10 double-boss clear** on D33. Shared the [v0.1.0 evidence and training core](CHANGELOG.md). |
+| Dec 29, 2026 | Finished the 24,000-decision foundation evaluation and the first 3,200-decision correction round. Both had zero Dev20 wins. |
+| Dec 27, 2026 | The early 7,600-decision checkpoint cleared Act I once on Dev20. |
 
 ## How it learned
 
@@ -20,12 +32,14 @@ See [the full training recipe](METHOD.md), [PyTorch distillation](distill.py), [
 
 ## What the win shows
 
-| Development panel | Previous 9B (v9d) | Final pilot |
+| Development panel | Previous 9B (v9d) | Pilot (v0.1.0) |
 | --- | --- | --- |
-| Dev20 | 0 wins · 18 deaths · 2 unresolved | 0 wins · 16 deaths · 4 unresolved |
+| [Dev20](evaluation/dev20.csv) | 0 wins · 18 deaths · 2 unresolved | 0 wins · 16 deaths · 4 unresolved |
 | [D21–50](evaluation/pairs.csv) | 0 wins · 23 deaths · 7 unresolved | **1 win** · 27 deaths · 2 unresolved |
 
 No missing games. D33 was a known development seed. The baseline hit a step limit on floor 24, so its outcome is unknown. We have evidence of a clear, **insufficient evidence of a win-rate improvement**.
+
+The pilot reached the Act II boss five times in D21–50 and beat it once. Our [next experiments](ROADMAP.md) focus on reaching that fight more often and surviving it. Follow [all four checkpoints](BENCHMARKS.md), including regressions and changes to the evaluation limits.
 
 The [winning run](evaluation/run.json) was played in the v0.114.0 headless engine, using public game state. S49 observed and forced zero moves. A reward-loop guard changed 17 raw first choices. The footage is a client v0.115.0 replay from two separate fight entries, edited to a minute. [All 96 fight decisions](demo/bosses.json) are indexed against the [780-step log](evaluation/decisions.jsonl).
 
@@ -35,11 +49,16 @@ The [winning run](evaluation/run.json) was played in the v0.114.0 headless engin
 git clone https://github.com/OceanRama/jev-spire-a10.git
 cd jev-spire-a10
 python verify.py
+python benchmarks.py
 python -m pip install numpy
 python ranker.py pilot
 ```
 
 Python 3.11+. Verification uses only the standard library. The small NumPy baseline trains on the published histograms and reports online training loss. With PyTorch installed, run `python test_core.py` to check label pooling, gradient tiling and prefix gradient sharing. No game or GPU needed for these checks.
+
+## Follow or contribute
+
+See the [model card](MODEL_CARD.md) and [dataset card](DATASET_CARD.md) for what is available. [Report a reproduction issue or suggest an experiment](https://github.com/OceanRama/jev-spire-a10/issues/new/choose). See [contributing](CONTRIBUTING.md), [citation](CITATION.cff) and [release history](CHANGELOG.md).
 
 ## Use and attribution
 
